@@ -1,0 +1,43 @@
+@ECommerce.Api_HostAddress = https://localhost:7074
+
+GET {{ECommerce.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{ECommerce.Api_HostAddress}}/api/products
+
+###
+
+GET {{ECommerce.Api_HostAddress}}/api/products
+
+
+###  2. GET: Fetch Specific Product Profiles
+### Purpose: Fetches a single record from SQL while executing the Proxy design pattern cache guard.
+@gateway=paypal
+@couponCode=Bin C9
+POST {{ECommerce.Api_HostAddress}}/api/products/checkout?gateway={{gateway}}&couponCode={{couponCode}}
+
+### 3. POST: Transactional Checkout Processing
+### 
+@channelType=sms
+PUT {{ECommerce.Api_HostAddress}}/api/products/logistics?channelType={{channelType}}
+
+###
+
+POST {{ECommerce.Api_HostAddress}}/api/products/bundle-simulation
+
+###
+
+POST {{ECommerce.Api_HostAddress}}/api/products/state-workflow
+
+###
+
+@id=2
+DELETE {{ECommerce.Api_HostAddress}}/api/products/{{id}}
+
+###
+
+POST {{ECommerce.Api_HostAddress}}/api/products/bundle-simulation
+
+###
